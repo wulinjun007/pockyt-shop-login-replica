@@ -1,0 +1,309 @@
+/* --------------------------------------------------------------------------
+   Local demo additions.
+   The page, header, footer, login card, register and modal styles come from
+   app.css + login.css (the same stylesheets the reference site ships).
+   This file only fills gaps: missing register shell rules, toast feedback and
+   the modal helpers used by the local-only interactions.
+   -------------------------------------------------------------------------- */
+
+/* Register page shell (the reference server bundle injects these at runtime). */
+.rg {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 400px;
+  padding: 16px 0 56px;
+  width: 100%;
+}
+
+.rg__card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(20, 25, 35, 0.05), 0 12px 30px rgba(20, 25, 35, 0.08);
+  box-sizing: border-box;
+  padding: 50px 30px 37px;
+}
+
+.rg__title {
+  color: #1a1a1a;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.rg__sub {
+  display: block;
+  margin-top: 15px;
+}
+
+.rg .pk-input .pk-input__inner,
+.rg .pk-input .pk-input__ph {
+  font-size: 15px !important;
+}
+
+.rg .pk-input__eye {
+  height: 100%;
+}
+
+.rg__row2 {
+  margin-top: 15px;
+}
+
+.rg__field {
+  margin-top: 9px;
+}
+
+.rg__rule {
+  margin-top: 8px;
+}
+
+.rg__agree {
+  align-items: center;
+  margin-top: 13px;
+}
+
+.rg__agree-box {
+  box-sizing: border-box;
+}
+
+.rg__btn {
+  border-radius: 11px;
+  height: 48px;
+  margin-top: 14px;
+}
+
+.rg__back-link {
+  display: block;
+}
+
+/* Mobile register uses the same white mobile shell as the mobile login page. */
+.lg.rg-mobile {
+  background: #fff;
+  min-height: 100vh;
+}
+
+.rg-mobile .rg {
+  max-width: none;
+  padding: 0;
+}
+
+.rg-mobile .rg__card {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 23px 0 0;
+}
+
+.rg-mobile .rg__title {
+  font-size: 18px;
+}
+
+.rg-mobile .rg__sub {
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.rg-mobile .rg__row2 {
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.rg-mobile .rg__btn {
+  border-radius: 12px;
+  font-size: 16px;
+  height: 48px;
+  margin-top: 14px;
+}
+
+.rg-mobile .rg__sent {
+  font-size: 14px;
+}
+
+/* Loading / disabled helpers for custom elements acting as buttons. */
+[data-action] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-action]:focus-visible {
+  outline: 2px solid #16a35c;
+  outline-offset: 2px;
+}
+
+/* Local toast. */
+.pk-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 54px;
+  z-index: 300;
+  max-width: min(86vw, 460px);
+  padding: 11px 18px;
+  border-radius: 12px;
+  background: rgba(17, 24, 20, 0.9);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pk-toast--show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Static document modal (terms, privacy, refund, scam warning). */
+.doc-modal .lgm__card {
+  box-sizing: border-box;
+  max-height: 86vh;
+  max-width: 560px;
+  overflow: hidden;
+  padding: 26px 24px 22px;
+  width: calc(100% - 32px);
+}
+
+.doc-modal .lgm__head {
+  margin-bottom: 12px;
+}
+
+.doc-modal .lgm__close {
+  background: none;
+  border: 0;
+  flex: 0 0 28px;
+  padding: 0;
+}
+
+.doc-modal .doc-body {
+  color: #4a5250;
+  font-size: 14px;
+  line-height: 1.75;
+  max-height: min(58vh, 520px);
+  overflow-y: auto;
+  padding-right: 4px;
+  text-align: left;
+}
+
+.doc-modal .doc-body h3 {
+  color: #262b29;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 16px 0 6px;
+}
+
+.doc-modal .doc-body h3:first-child {
+  margin-top: 0;
+}
+
+.doc-modal .doc-body p {
+  margin: 0 0 8px;
+}
+
+.doc-modal .doc-body ul {
+  margin: 4px 0 10px 18px;
+}
+
+.doc-modal .doc-body li {
+  margin: 2px 0;
+}
+
+.doc-modal .doc-updated {
+  color: #9097a0;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+
+/* Demo QR / third-party sign-in modal. */
+.demo-qr.qm .qm__panel {
+  border-radius: 16px;
+  box-sizing: border-box;
+  max-width: calc(100vw - 36px);
+  padding: 24px 20px 18px;
+  width: 300px;
+}
+
+.demo-qr .qm__title {
+  font-size: 18px;
+  text-align: center;
+}
+
+.demo-qr .qm__sub {
+  font-size: 12.5px;
+  line-height: 1.6;
+  max-width: 244px;
+  text-align: center;
+}
+
+.demo-qr .qm__qr {
+  background: #fff;
+  border: 1px solid #e6e9ea;
+  border-radius: 12px;
+  box-sizing: border-box;
+  height: 172px;
+  margin-top: 16px;
+  padding: 10px;
+  width: 172px;
+}
+
+.demo-qr .qm__qr svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.demo-qr .qm__qr-hint {
+  color: #9097a0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.demo-qr .qm__close {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 4px 8px;
+}
+
+/* Forgot-password modal fine-tuning for the local markup. */
+.rpm .pk-input__eye {
+  height: 100%;
+}
+
+.rpm .pk-input--error {
+  border-color: #f5222d;
+}
+
+.rpm--web .pk-input--error {
+  border-color: #f5222d;
+}
+
+.rpm__resend,
+.rpm__btn,
+.rpm__close {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Register verification step. */
+.rg__verify-card .rg__title {
+  margin-bottom: 0;
+}
+
+.rg__verify-card .rg__sent {
+  margin-top: 12px;
+}
+
+.rg__verify-card .rg__code-row {
+  margin-top: 20px;
+}
+
+.rg__verify-card .rg__btn {
+  margin-top: 20px;
+}

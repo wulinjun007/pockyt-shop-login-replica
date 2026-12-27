@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <meta name="format-detection" content="telephone=no,address=no" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="white" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>登录</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      sizes="any"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-1.77%200.61%2032%2032%22%3E%3Cpath%20d%3D%22M22.7977%207.32952V22.2309L14.2294%2025.6968L5.66103%2022.2309V7.32952H22.7977ZM28.4587%201.66113H0V23.7004C0%2025.1228%200.862384%2026.4023%202.17952%2026.9351L13.0157%2031.3189C13.4049%2031.4759%2013.8171%2031.5551%2014.2294%2031.5551C14.6416%2031.5551%2015.0539%2031.4759%2015.443%2031.3189L26.2792%2026.9351C27.5963%2026.4023%2028.4587%2025.1228%2028.4587%2023.7004V1.66113Z%22%20fill%3D%22%235ABA86%22/%3E%3C/svg%3E"
+    />
+    <script>
+      // Responsive rem base used by the reference site's header and footer.
+      !(function (n) {
+        function f() {
+          var e = n.document.documentElement,
+            r = e.getBoundingClientRect(),
+            width = r.width,
+            height = r.height,
+            arr = [width, height].filter(function (value) {
+              return Boolean(value);
+            }),
+            w = n.innerWidth >= 768 ? width : Math.min.apply(Math, arr),
+            x = (40 * w) / 750;
+          e.style.fontSize = x >= 40 ? "40px" : x <= 20 ? "20px" : x + "px";
+        }
+        n.addEventListener("resize", function () {
+          f();
+          setTimeout(f, 500);
+        });
+        f();
+      })(window);
+    </script>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="stylesheet" href="css/demo.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="taro_router">
+        <div
+          id="page"
+          class="taro_page taro_navigation_page taro_page_show taro_page_stationed"
+        ></div>
+      </div>
+    </div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif">
+        本页面需要启用 JavaScript 才能运行。 / JavaScript is required to run this
+        local demo.
+      </p>
+    </noscript>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
